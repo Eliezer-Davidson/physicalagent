@@ -20,7 +20,7 @@ artifact backs are marked as such in the document that states them.
 | `task change through the poses you know` → 4 `set_arms` calls, 31.3 s | same |
 | A bare `walk foward 1 meter` was refused by the argument-count guard | same |
 | **`set_grasp` failed** — "finger grasp control is currently unavailable"; no grasp occurred | same |
-| **The robot was harnessed throughout; legs stepped in the air, no forward translation** | same, and the correction notice at the top of `docs/evidence/hardware-2026-08-20-er2-driving.md` |
+| **The robot was clipped to its gantry safety harness throughout. It stepped in place on the two slow walk tasks, and walked forward out of its stand and back on the two 1-metre tasks; no distance or speed was measured** | the operator's phone video of the run (unpublished), and both correction notices at the top of `docs/evidence/hardware-2026-08-20-er2-driving.md` |
 | 2026-08-19: the hoisted robot stepped under commanded walks; net pelvis displacement 0.19 m across 632 s (419 s + 213 s) of commanded authority, confounded by pendulum motion — not evidenced walking | `docs/evidence/hardware-2026-08-19-g1-sonic.md` |
 | Peak kp 99, kd 6.3 across 35 motors; feed-forward torque 0 throughout | same |
 | "No clean locomotion speed measurement exists yet" while hoisted | same (stated in the document) |

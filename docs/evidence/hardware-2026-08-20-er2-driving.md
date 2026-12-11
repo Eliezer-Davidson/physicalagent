@@ -24,6 +24,22 @@ stepped, **entirely through `task` and `ask`** — no typed verbs.
 > run — *"finger grasp control is currently unavailable"* — so **no grasp
 > occurred**. See `docs/evidence/er2-hardware-toolcalls-2026-08-20.md`.
 
+> **Second correction (2026-12-11), against the operator's phone video of the
+> same run.** The correction above went too far on walking. The robot was
+> clipped to its gantry safety harness for the whole session, but on the two
+> 1-metre tasks it walked: on `task walk forward 1 meter`
+> (`walk(duration_s=2.5, vx=0.4)`) it walked forward out of its stand, and on
+> `task walk backward 1 meter` (`walk(vx=-0.4, duration_s=2.5)`) it walked back.
+> On the two slower tasks before them (`vx=0.2`) it stepped without leaving the
+> stand. The operator reports the harness was slack. No distance or speed was
+> measured, and the session banner's velocity clamp caps `|vx|` at 0.3, so the
+> 0.4 requests ran at no more than 0.3 m/s. The model narration quoted above is
+> not evidence either way: the session's system prompt
+> (`scripts/g1_sonic_session.py`, `SYSTEM_PROMPT`) told the model the robot was
+> "SUSPENDED IN A GANTRY" with its feet off the ground and that walking "will
+> not translate it", and the narration repeats that. The phone video is not
+> published in this repository.
+
 This closes the gap left open on 2026-08-19, where ER-2's tool-calling was
 proven only against `FakeSonicLink`. The chain
 *natural language → ER-2 → tool call → SONIC → 29 motors* now has hardware
@@ -42,7 +58,7 @@ the day ended first.
 |---|---|---|---|---|
 | 12:00 | `day1-battery1` | 121 s | 176 MB | Battery `sim_match_v1`, hoisted. **Aborted t+20 s** on thermal trip (idle baseline). |
 | 15:23 | `day1-rehang-check` | 248 s | 326 MB | After re-hang (feet clear of floor). Ankle pitch overheated **again**. |
-| 16:12 | `day1-rehang-check` | 356 s | 463 MB | **ER-2 driving via `task`/`ask`.** Arm poses + in-air stepping, on the harness. Went well. |
+| 16:12 | `day1-rehang-check` | 356 s | 463 MB | **ER-2 driving via `task`/`ask`.** Arm poses, stepping in place, and walking forward and back on the two 1-metre tasks, clipped to the harness (see the second correction). Went well. |
 
 All three captured 6 topics: `rt/lowstate` (~1052 Hz), `rt/lowcmd` (~505 Hz),
 `rt/odommodestate`, `rt/lf_lowstate`, `rt/secondary_imu`, plus the 2 Hz
@@ -118,14 +134,15 @@ linkage, same firmware path — tracks to 0.02 rad.
 
 ---
 
-## Why the steps were short (and went nowhere)
+## Why the slow steps were short (and went nowhere)
 
 `walk` is **velocity × duration**, not a step count:
 `_walk(vx, vy, duration_s)` → `set_velocity(...)` then sleep
 (`physicalagent/robots/sonic_g1.py:809-828`). "Two steps forward" has no
 representation in the tool surface, so ER-2 can only approximate it with a
 short, slow velocity hold — which on a biped is a weight-shift wiggle rather
-than two steps.
+than two steps. (The two 1-metre tasks, requested at 0.4 m/s, did carry the
+robot forward out of its stand and back; see the second correction.)
 
 Two things to fix, and they may be the same bug:
 1. **Tool surface**: there is no `step(n)` verb. Either add one, or document
@@ -145,7 +162,7 @@ Two things to fix, and they may be the same bug:
 |---|---|
 | Thermal watch fires for real | **DONE** — live at 90 °C, 12:02 |
 | Watch escalation to damp | **DONE** — written and tested (1650 green) after the watch's first action failed to remove a leg load |
-| ER-2 on physical hardware | **DONE** — 6 min of ER-2-driven arm poses and in-air stepping, on the harness |
+| ER-2 on physical hardware | **DONE** — 6 min of ER-2-driven arm poses and stepping, walking forward and back on the two 1-metre tasks, clipped to the harness |
 | Ankle asymmetry explained | **DONE** — mechanism found, hardware exonerated |
 | Battery + comparator built | **DONE** — `batteries/`, `scripts/sim_match_compare.py` |
 | **Paired hw/sim battery capture** | **NOT DONE** — see below |

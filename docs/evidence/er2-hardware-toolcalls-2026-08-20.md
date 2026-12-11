@@ -70,12 +70,20 @@ latching, and `stop_all` runs on every exit path.
 [tool] ERROR: finger grasp control is currently unavailable
 ```
 
-**No walking occurred.** The robot stayed in its gantry harness for the whole
-session. Its legs stepped in the air; it did not translate forward. The model
-said so itself, in its own summary of the first task:
+**Walking, corrected on 2026-12-11.** An earlier version of this file said no
+walking occurred. The operator's phone video of the run (not published here)
+shows otherwise for the two 1-metre tasks. The robot, clipped to its gantry
+safety harness throughout, walked forward out of its stand on
+`task walk forward 1 meter` and back on `task walk backward 1 meter`. On the two
+slower tasks before them it stepped without leaving the stand. No distance or
+speed was measured. The model's summary of the first task,
 
 > "its legs moved in the air to simulate the steps, but it did not translate
 > forward in space"
+
+repeats the session's system prompt, which told it the robot was suspended with
+its feet off the ground and that walking "will not translate it". It is not an
+observation.
 
 **A malformed input was refused, not guessed at.** `walk foward 1 meter` — no
 `task` prefix — was rejected by the argument-count guard before any model call.
@@ -87,8 +95,9 @@ Established: a cloud embodied-reasoning model (Gemini Robotics-ER 2) chose tools
 arguments, and those calls reached the motors of a physical humanoid through a
 whole-body controller, under a typed safety layer, with an operator at the stop.
 
-Not established: locomotion, grasping, autonomy without an operator at the
-keyboard, or any behaviour off the harness.
+Not established: measured locomotion (no distance or speed was recorded),
+grasping, autonomy without an operator at the keyboard, or any behaviour off
+the harness.
 
 Corroborating write-up, with the session's measured joint and thermal data:
 [`hardware-2026-08-20-er2-driving.md`](hardware-2026-08-20-er2-driving.md).

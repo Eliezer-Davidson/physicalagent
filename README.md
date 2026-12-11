@@ -77,10 +77,18 @@ calls the tools above it."*
 | `task change through the poses you know` | `set_arms(arms_out)`, `set_arms(arms_up)`, `set_arms(carry)`, `set_arms(neutral)` — 31.3 s |
 | `walk foward 1 meter` (no `task` prefix; operator's typo, quoted verbatim) | **refused** by the argument-count guard, before any model call |
 
-**Said plainly: the robot stayed in its gantry harness throughout.** Its legs
-stepped in the air with no forward translation — the model's own narration says
-"its legs moved in the air to simulate the steps, but it did not translate
-forward in space". And `set_grasp(hand=both, grasp=index_point, strength=firm)`
+**Said plainly: the robot was clipped to its gantry safety harness throughout,
+and no walking distance or speed was measured.** On the two slow walk tasks
+(`vx=0.2`) it stepped without leaving its stand. On `task walk forward 1 meter`
+and `task walk backward 1 meter` (`vx=0.4` requested; the session's clamp caps
+`|vx|` at 0.3) the operator's phone video of the run, which is not published
+here, shows it walking forward out of the stand and then back. The model's
+narration that "it did not translate forward in space" is not evidence either
+way: the session's system prompt told it the robot was suspended with its feet
+off the ground and that walking "will not translate it". This was corrected on
+2026-12-11; see the second correction notice in
+[`docs/evidence/hardware-2026-08-20-er2-driving.md`](docs/evidence/hardware-2026-08-20-er2-driving.md).
+And `set_grasp(hand=both, grasp=index_point, strength=firm)`
 **failed** — *"finger grasp control is currently unavailable"* — so **no grasp
 occurred**.
 
@@ -574,10 +582,11 @@ deliberately does **not** make, is [`docs/EVIDENCE.md`](docs/EVIDENCE.md).
 
 **Does not work / was never done**
 - **No grasp and no lift, in simulation or on hardware, on any task.**
-- **No evidenced walking on either hardware day.** On 2026-08-19 the hoisted robot
+- **No measured walking on either hardware day.** On 2026-08-19 the hoisted robot
   stepped under commanded walks, with a net pelvis displacement of 0.19 m that
-  includes pendulum motion; on 2026-08-20 the robot was harnessed and its legs
-  stepped in the air.
+  includes pendulum motion. On 2026-08-20, still clipped to its safety harness, it
+  walked forward out of its stand and back on the two 1-metre tasks (seen in the
+  operator's unpublished phone video); no distance or speed was measured.
 - **Nothing here trained a policy.** SONIC is NVIDIA's, used as shipped; this
   repository is the tool surface and the safety layer above it.
 - Gemini has not driven the tabletop humanoid or the hexapod on hardware — those
